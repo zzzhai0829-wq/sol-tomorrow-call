@@ -26,6 +26,13 @@ ENTRY = (
 
 
 def main() -> None:
+    # Self-check before writing: the gate only accepts one sentence of
+    # 1-160 characters, so refuse to emit anything that would fail it.
+    assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
+    assert ENTRY.replace("$56.50", "").count(".") == 1, (
+        "entry must be exactly one sentence"
+    )
+    assert ENTRY.endswith("."), "entry must be one complete sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
